@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@4.15.0 init --preset b2DcSRdCK --template vite)",
+      "Bash(yes)",
+      "Bash(npx tsc *)",
+      "Bash(npm uninstall *)",
+      "Bash(npx vite *)"
+    ]
+  }
+}
