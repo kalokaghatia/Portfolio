@@ -17,7 +17,7 @@ export default function Home() {
         variants={fadeUp}
         className="relative z-10 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 font-mono text-xs tracking-wider text-secondary-foreground uppercase"
       >
-        Full Stack Developer · 3 anni di esperienza
+        Full Stack Developer · 5 anni di esperienza
       </motion.div>
 
       <motion.h1

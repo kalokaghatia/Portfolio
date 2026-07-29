@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
-import erpOspedalieroImg from '@/assets/projects/erp-ospedaliero.png'
-import applicativoEsgImg from '@/assets/projects/applicativo-esg.png'
-import regioneLombardiaImg from '@/assets/projects/regione-lombardia.png'
+import erpOspedalieroImg from '@/assets/projects/erp-ospedaliero.avif'
+import applicativoEsgImg from '@/assets/projects/applicativo-esg.webp'
+import regioneLombardiaImg from '@/assets/projects/regione-lombardia.jpg'
 
 const projects = [
   {
