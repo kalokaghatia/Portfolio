@@ -1,9 +1,27 @@
 import { motion } from 'motion/react'
+import erpOspedalieroImg from '@/assets/projects/erp-ospedaliero.png'
+import applicativoEsgImg from '@/assets/projects/applicativo-esg.png'
+import regioneLombardiaImg from '@/assets/projects/regione-lombardia.png'
 
 const projects = [
-  { title: 'Progetto 01', desc: 'Applicazione web full stack con autenticazione, dashboard e API REST.', tags: ['React', 'Node.js', 'PostgreSQL'] },
-  { title: 'Progetto 02', desc: 'Piattaforma e-commerce con pagamenti, gestione ordini e pannello admin.', tags: ['TypeScript', 'Next.js', 'Stripe'] },
-  { title: 'Progetto 03', desc: 'Tool interno di automazione con integrazione API e reportistica in tempo reale.', tags: ['Node.js', 'Docker', 'Redis'] },
+  {
+    title: 'ERP ospedaliero',
+    desc: 'Modulo HR per la gestione del personale.',
+    tags: ['JSP', 'Java', 'Oracle'],
+    image: erpOspedalieroImg,
+  },
+  {
+    title: 'Applicativo ESG',
+    desc: 'Applicazione web per la gestione delle performance ESG di BPM e Intesa San Paolo.',
+    tags: ['React', 'Spring Boot', 'PostgreSQL'],
+    image: applicativoEsgImg,
+  },
+  {
+    title: 'Regione Lombardia',
+    desc: 'Applicazione web per la gestione dei servizi regionali con viewer grafico.',
+    tags: ['Angular', 'Spring Boot', 'Oracle'],
+    image: regioneLombardiaImg,
+  },
 ]
 
 export default function Progetti() {
@@ -23,11 +41,11 @@ export default function Progetti() {
               transition={{ duration: 0.6, delay: i * 0.08 }}
               className="overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg hover:-translate-y-1"
             >
-              <div className="flex h-[180px] items-center justify-center bg-[repeating-linear-gradient(45deg,var(--muted),var(--muted)_10px,var(--secondary)_10px,var(--secondary)_20px)]">
-                <span className="rounded-md bg-background px-2.5 py-1 font-mono text-[11px] tracking-wide text-muted-foreground uppercase">
-                  Screenshot progetto
-                </span>
-              </div>
+              <img
+                src={p.image}
+                alt={`Screenshot di ${p.title}`}
+                className="h-[180px] w-full object-cover"
+              />
               <div className="p-6">
                 <h3 className="mb-2 text-lg font-semibold text-foreground">{p.title}</h3>
                 <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
