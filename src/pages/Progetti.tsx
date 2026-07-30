@@ -47,7 +47,7 @@ const PROJECTS = [
 ]
 
 type Metric = { opacity: number; translateY: number }
-const DEFAULT_METRIC: Metric = { opacity: 0, translateY: 90 }
+const DEFAULT_METRIC: Metric = { opacity: 1, translateY: 0 }
 
 export default function Progetti() {
   const mainRef = useRef<HTMLElement>(null)
@@ -113,10 +113,10 @@ export default function Progetti() {
             {PROJECTS.map((p, i) => (
               <div
                 key={p.title}
-                className="overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg hover:-translate-y-1"
+                className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg hover:-translate-y-1"
               >
                 <img src={p.image} alt={`Screenshot di ${p.title}`} className="h-[180px] w-full object-cover" />
-                <div className="p-6">
+                <div className="flex flex-1 flex-col p-6">
                   <h3 className="mb-2 text-lg font-semibold text-foreground">{p.title}</h3>
                   <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                   <div className="mb-4 flex flex-wrap gap-1.5">
@@ -128,7 +128,7 @@ export default function Progetti() {
                   </div>
                   <button
                     onClick={() => scrollToProject(i)}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-primary"
+                    className="mt-auto inline-flex items-center gap-1 self-start text-sm font-medium text-primary"
                   >
                     Vedi progetto →
                   </button>
