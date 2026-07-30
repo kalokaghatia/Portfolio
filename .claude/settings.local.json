@@ -5,7 +5,9 @@
       "Bash(yes)",
       "Bash(npx tsc *)",
       "Bash(npm uninstall *)",
-      "Bash(npx vite *)"
+      "Bash(npx vite *)",
+      "Bash(git check-ignore *)",
+      "Bash(git rm *)"
     ]
   }
 }
