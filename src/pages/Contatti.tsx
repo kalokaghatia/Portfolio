@@ -5,13 +5,32 @@ import { Button } from '@/components/ui/button'
 import { Github } from '@/components/icons/github'
 import { fadeUp } from '@/lib/animations'
 
+type FormStatus = 'idle' | 'sending' | 'success' | 'error'
+
 export default function Contatti() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<FormStatus>('idle')
 
-  function handleSubmit(e: SubmitEvent) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitted(true)
+    setStatus('sending')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          subject: `Nuovo messaggio dal portfolio — ${form.name}`,
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
+      })
+      const data = await res.json()
+      setStatus(data.success ? 'success' : 'error')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -49,7 +68,7 @@ export default function Contatti() {
         </motion.div>
 
         <motion.div initial="hidden" animate="show" custom={0.1} variants={fadeUp}>
-          {!submitted ? (
+          {status !== 'success' ? (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="text-[13px] text-muted-foreground">Nome</label>
@@ -80,9 +99,15 @@ export default function Contatti() {
                   className="resize-y rounded-[10px] border border-border bg-transparent px-3.5 py-3 text-sm text-foreground"
                 />
               </div>
-              <Button type="submit" size="lg" className="mt-2 h-12 rounded-2xl">
-                Invia messaggio
+              <Button type="submit" size="lg" disabled={status === 'sending'} className="mt-2 h-12 rounded-2xl">
+                {status === 'sending' ? 'Invio in corso…' : 'Invia messaggio'}
               </Button>
+              {status === 'error' && (
+                <p role="alert" className="text-sm text-destructive">
+                  Non sono riuscito a inviare il messaggio. Riprova, oppure scrivimi direttamente a{' '}
+                  <a href="mailto:davidelazza00@gmail.com" className="underline">davidelazza00@gmail.com</a>
+                </p>
+              )}
             </form>
           ) : (
             <div className="rounded-2xl border border-border p-8 text-center">
