@@ -3,12 +3,12 @@ import { motion } from 'motion/react'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { fadeUp } from '@/lib/animations'
+import HeroScene from '@/components/HeroScene'
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-12 pt-[120px] pb-20 text-center">
-      <div className="pointer-events-none absolute -top-32 -right-32 size-[560px] rounded-full bg-primary opacity-15 blur-[90px]" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 size-[420px] rounded-full bg-primary opacity-10 blur-[90px]" />
+    <main className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden px-12 pt-[120px] pb-20 text-center">
+      <HeroScene />
 
       <motion.div
         initial="hidden"

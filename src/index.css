@@ -133,6 +133,70 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+@keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes cloud-drift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(60px); }
+}
+
+@keyframes glow {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 0.92; }
+    45% { opacity: 1; }
+    60% { opacity: 0.82; }
+    75% { opacity: 0.97; }
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-1.5%) scaleY(-1); opacity: 0.4; }
+    50% { transform: translateX(1.5%) scaleY(-1.02); opacity: 0.6; }
+}
+
+@keyframes shoot {
+    0% { transform: translate3d(0, 0, 0) rotate(var(--angle, 215deg)); opacity: 0; }
+    8% { opacity: 1; }
+    55% { opacity: 1; }
+    100% {
+        transform: translate3d(var(--travel, -700px), var(--drop, 420px), 0) rotate(var(--angle, 215deg));
+        opacity: 0;
+    }
+}
+
+.shooting-star {
+    position: absolute;
+    height: 2px;
+    width: 140px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(232, 211, 162, 0.5), transparent);
+    filter: drop-shadow(0 0 6px rgba(232, 211, 162, 0.7));
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.shooting-star::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shooting-star { display: none; }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
